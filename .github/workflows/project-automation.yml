@@ -1,0 +1,32 @@
+name: Project Automation
+
+on:
+  issues:
+    types: [opened, labeled]
+  pull_request:
+    types: [opened, review_requested, closed]
+  pull_request_review:
+    types: [submitted]
+
+jobs:
+  automate:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Log PR opened
+        if: github.event_name == 'pull_request' && github.event.action == 'opened'
+        run: echo "PR #${{ github.event.pull_request.number }} opened - move linked issue to In Progress"
+
+      - name: Log review requested
+        if: github.event_name == 'pull_request' && github.event.action == 'review_requested'
+        run: echo "PR #${{ github.event.pull_request.number }} in Review"
+
+      - name: Log PR merged
+        if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true
+        run: echo "PR #${{ github.event.pull_request.number }} merged - move to Done"
+
+      - name: Log urgent label
+        if: github.event_name == 'issues' && github.event.action == 'labeled' && github.event.label.name == 'urgent'
+        run: echo "Issue #${{ github.event.issue.number }} marked urgent - move to Blocked"

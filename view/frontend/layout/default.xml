@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="HagglerStudio_Preloader::css/preloader.css"/>
+    </head>
+    <body>
+        <referenceContainer name="after.body.start">
+            <block name="hagglerstudio.preloader"
+                   template="HagglerStudio_Preloader::preloader.phtml"
+                   ifconfig="hagglerstudio_preloader/general/enabled"
+                   before="-">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">HagglerStudio\Preloader\ViewModel\Preloader</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

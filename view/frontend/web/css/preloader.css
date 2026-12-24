@@ -1,0 +1,122 @@
+.hs-preloader {
+    display: none;
+}
+
+.hs-preloader--active {
+    align-items: center;
+    background: var(--hs-preloader-overlay, #ffffff);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    opacity: 1;
+    position: fixed;
+    transition: opacity 0.25s ease;
+    z-index: 99999;
+}
+
+.hs-preloader--done {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hs-preloader__label {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.hs-preloader__animation {
+    display: flex;
+}
+
+/* Spinner */
+.hs-preloader--spinner .hs-preloader__animation {
+    animation: hs-preloader-spin 0.8s linear infinite;
+    border: 4px solid var(--hs-preloader-accent, #1979c3);
+    border-radius: 50%;
+    border-top-color: transparent;
+    box-sizing: border-box;
+    height: 48px;
+    width: 48px;
+}
+
+/* Dots */
+.hs-preloader--dots .hs-preloader__animation {
+    gap: 8px;
+}
+
+.hs-preloader--dots .hs-preloader__animation span {
+    animation: hs-preloader-pulse 1s ease-in-out infinite;
+    background: var(--hs-preloader-accent, #1979c3);
+    border-radius: 50%;
+    height: 14px;
+    width: 14px;
+}
+
+.hs-preloader--dots .hs-preloader__animation span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.hs-preloader--dots .hs-preloader__animation span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* Progress bar */
+.hs-preloader--bar .hs-preloader__animation {
+    height: 4px;
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+.hs-preloader--bar .hs-preloader__animation span:first-child {
+    animation: hs-preloader-slide 1.2s ease-in-out infinite;
+    background: var(--hs-preloader-accent, #1979c3);
+    height: 100%;
+    width: 40%;
+}
+
+@keyframes hs-preloader-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes hs-preloader-pulse {
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes hs-preloader-slide {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(250%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hs-preloader--active {
+        transition: none;
+    }
+
+    .hs-preloader .hs-preloader__animation,
+    .hs-preloader .hs-preloader__animation span {
+        animation-duration: 4s;
+    }
+}

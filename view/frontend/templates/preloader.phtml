@@ -1,0 +1,64 @@
+<?php
+declare(strict_types=1);
+
+use HagglerStudio\Preloader\ViewModel\Preloader;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
+
+/**
+ * @var Template $block
+ * @var Escaper $escaper
+ * @var SecureHtmlRenderer $secureRenderer
+ */
+
+/** @var Preloader $viewModel */
+$viewModel = $block->getData('view_model');
+if (!$viewModel->canShow()) {
+    return;
+}
+
+$maxWait = $viewModel->getMaxWait();
+
+// The overlay stays hidden until this script marks it active, so visitors without JavaScript never see it.
+$script = <<<JS
+(function () {
+    var preloader = document.getElementById('hs-preloader');
+    if (!preloader) {
+        return;
+    }
+
+    var finished = false;
+
+    function hide() {
+        if (finished) {
+            return;
+        }
+        finished = true;
+        clearTimeout(timer);
+        window.removeEventListener('load', hide);
+        preloader.classList.add('hs-preloader--done');
+        setTimeout(function () {
+            preloader.remove();
+        }, 300);
+    }
+
+    var timer = setTimeout(hide, {$maxWait});
+
+    preloader.classList.add('hs-preloader--active');
+    if (document.readyState === 'complete') {
+        hide();
+    } else {
+        window.addEventListener('load', hide);
+    }
+})();
+JS;
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('style', [], $viewModel->getColorCss(), false) ?>
+<div id="hs-preloader"
+     class="hs-preloader hs-preloader--<?= $escaper->escapeHtmlAttr($viewModel->getAnimation()) ?>"
+     role="status">
+    <span class="hs-preloader__animation" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="hs-preloader__label"><?= $escaper->escapeHtml(__('Loading...')) ?></span>
+</div>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $script, false) ?>

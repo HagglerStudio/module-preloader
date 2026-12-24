@@ -1,0 +1,21 @@
+{
+    "name": "hagglerstudio/module-preloader",
+    "description": "Configurable page preloader for Magento 2 storefronts, with no jQuery or RequireJS dependency",
+    "type": "magento2-module",
+    "license": "OSL-3.0",
+    "require": {
+        "php": "~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "^103.0.4",
+        "magento/module-backend": "^102.0",
+        "magento/module-config": "^101.2",
+        "magento/module-store": "^101.1"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "HagglerStudio\\Preloader\\": ""
+        }
+    }
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <hagglerstudio_preloader>
+            <general>
+                <enabled>0</enabled>
+                <display_on>all</display_on>
+                <max_wait>5000</max_wait>
+            </general>
+            <appearance>
+                <animation>spinner</animation>
+                <overlay_color>#ffffff</overlay_color>
+                <accent_color>#1979c3</accent_color>
+            </appearance>
+        </hagglerstudio_preloader>
+    </default>
+</config>
